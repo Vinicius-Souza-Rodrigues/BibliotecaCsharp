@@ -1,20 +1,30 @@
 using SistemaDeBiblioteca_Models;
+using SistemaDeBiblioteca_Service;
+using SistemaDeBiblioteca_DTO;
 
 namespace SistemaDeBiblioteca.UI;
 
-public class Menu
+public static class Menu
 {
-    public static void MostrarMenu()
+    public static int MostrarMenu()
     {
+        int opcaoEscolha;
+
         Console.WriteLine("Qual opção abaixo você quer ver? ");
         Console.WriteLine("1 - Cadastrar Livro ");
         Console.WriteLine("2 - Mostrar Livros");
         Console.WriteLine("3 - Deletar Livro");
         Console.WriteLine("4 - Atualizar Livro ");
-        Console.WriteLine("5 - Sair");
+        Console.WriteLine("5 - Realizar Emprestimo");
+        Console.WriteLine("6 - Sair");
+
+        while(!int.TryParse(Console.ReadLine(), out opcaoEscolha) || opcaoEscolha < 1 || opcaoEscolha > 6)
+        Console.WriteLine("A escolha é invalida, tente novamente");
+
+        return opcaoEscolha;
     }
 
-    public static Livro CadastrarLivro()
+    public static CadastroLivroDTO CadastrarLivro()
     {
         string nomeLivro;
         string nomeAutor;
@@ -40,26 +50,38 @@ public class Menu
         while(!int.TryParse(Console.ReadLine(), out anoPublicacao) || anoPublicacao < 0 || anoPublicacao > 2026) 
             Console.WriteLine("O valor inserido é invalido, tente novamente!: ");
         
-        return new Livro(nomeLivro, nomeAutor, anoPublicacao);
+        return new CadastroLivroDTO(nomeLivro, nomeAutor, anoPublicacao);
     }
 
-    public static void MotrarLivro(List<Livro> listaLivros)
+    public static void MostrarLivro(List<Livro> listaLivros)
     {
+        Console.WriteLine("==================================== Lista de Livros ==================================");
         foreach(Livro livro in listaLivros)
+            Console.WriteLine($"- Nome: {livro.Nome}, Livro: {livro.Autor}, Ano de Publicação: {livro.AnoPublicacao}, Status do livro: {livro.StatusDoLivro} -\n");
+    }
+
+    public static EmprestimoCorpoDTO EmprestarLivro()
+    {
+        string livroNome;
+        string usuarioNome;
+
+        Console.WriteLine("Digite o nome do livro que você quer emprestar");
+        livroNome = Console.ReadLine();
+        while(string.IsNullOrWhiteSpace(livroNome))
         {
-            Console.WriteLine($"Nome: {livro.Nome}, Livro: {livro.Autor}");
+            Console.WriteLine("O nome digitado é invalido ou é nulo, tente novamente");
+            livroNome = Console.ReadLine();            
         }
 
-    }
-
-    public static string MostrarDeletarLivro()
-    {
-        return "";
-    }
-
-    public static string MostrarAtualizarLivro()
-    {
-        return "";
+        Console.WriteLine("Digite o nome do usuario do emprestimo: ");
+        usuarioNome = Console.ReadLine();
+        while(string.IsNullOrWhiteSpace(usuarioNome))
+        {
+            Console.WriteLine("O nome do usuario digitado é invalido ou nulo, tente novamente");
+            usuarioNome = Console.ReadLine();
+        }
+        
+        return new EmprestimoCorpoDTO(usuarioNome, livroNome);
     }
 
 }

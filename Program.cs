@@ -2,6 +2,7 @@
 using SistemaDeBiblioteca_Models;
 using SistemaDeBiblioteca_Service;
 using SistemaDeBiblioteca_Repository;
+using SistemaDeBiblioteca_DTO;
 
 int opcaoEscolha;
 
@@ -9,21 +10,36 @@ Database database = new Database();
 LivroService livroService = new LivroService(database);
 EmprestimoService emprestimoService = new EmprestimoService(database);
 
+database.AdicionarUsuario(new Usuario("pedro", "pedro@gmail.com", "123"));
+
 while(true)
 {
-    Menu.MostrarMenu();
-    while(!int.TryParse(Console.ReadLine(), out opcaoEscolha) || opcaoEscolha < 1 || opcaoEscolha > 5)
-        Console.WriteLine("A escolha é invalida, tente novamente");
+    opcaoEscolha = Menu.MostrarMenu();
+
 
     switch(opcaoEscolha)
     {
         case 1:
-            Livro livro = Menu.CadastrarLivro();
+            CadastroLivroDTO livro = Menu.CadastrarLivro();
             livroService.CadastrarLivro(livro);
         break;
 
         case 2:
-            Menu.MotrarLivro(livroService.ListarLivros());
+            Menu.MostrarLivro(livroService.ListarLivros());
+        break;
+
+        case 3:
+        break;
+
+        case 4:
+        break;
+
+        case 5:
+            var emprestimoCorpo = Menu.EmprestarLivro();
+            emprestimoService.RealizarEmprestimo(emprestimoCorpo);
+        break;
+
+        case 6:
         break;
 
     }

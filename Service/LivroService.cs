@@ -1,5 +1,6 @@
 using SistemaDeBiblioteca_Models;
 using SistemaDeBiblioteca_Repository;
+using SistemaDeBiblioteca_DTO;
 namespace SistemaDeBiblioteca_Service;
 
 public class LivroService
@@ -10,9 +11,19 @@ public class LivroService
     }
 
     private Database SimulacaoDatabase { get; set; }
-    public void CadastrarLivro(Livro livro)
+    public void CadastrarLivro(CadastroLivroDTO cadastrolivroDTO)
     {
-        //validaca aq dps se o livro existe ja
+        foreach (Livro livroBanco in SimulacaoDatabase.ListarLivros())
+        {
+            if (livroBanco.Nome == cadastrolivroDTO.NomeLivro)
+            {
+                Console.WriteLine("O livro ja foi cadastrado");
+                return;
+            }
+        }
+
+        Livro livro = new Livro(cadastrolivroDTO.NomeLivro, cadastrolivroDTO.NomeAutor, cadastrolivroDTO.DataPublicacao);
+
         SimulacaoDatabase.AdicionarLivro(livro);
     }
 

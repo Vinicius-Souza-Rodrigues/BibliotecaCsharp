@@ -1,7 +1,7 @@
 namespace SistemaDeBiblioteca_Models;
 using SistemaDeBiblioteca_Enums;
 
-public abstract class Usuario
+public class Usuario
 {
     public Usuario(string nome, string email, string senha)
     {
@@ -11,8 +11,8 @@ public abstract class Usuario
         StatusDaConta = StatusContaEnum.Ativo;
     }
 
-    protected string Nome { get; set; }
-    protected string Email { get; set; }
-    protected string Senha { get; set; }
-    protected StatusContaEnum StatusDaConta { get; set; }
+    public string Nome { get; set; }
+    public string Email { get; set; }
+    private string Senha { get; set; }
+    public StatusContaEnum StatusDaConta { get; set; }
 }
