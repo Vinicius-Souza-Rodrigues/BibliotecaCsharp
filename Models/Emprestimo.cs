@@ -2,12 +2,15 @@ namespace SistemaDeBiblioteca_Models;
 
 public class Emprestimo
 {
-    public Emprestimo()
+    public Emprestimo(Usuario usuario, Livro livro, DateTime dataEmprestimo)
     {
-         
+         UsuarioEmprestimo = usuario;
+         LivroEmprestimo = livro;
+         DataEmprestimo = dataEmprestimo;
     }
 
-    public Usuario usuario { get; set; }
-    public Livro livro { get; set; }
-    public DateTime DataEmprestimo { get; set; }   
+    public Usuario UsuarioEmprestimo { get; set; }
+    public Livro LivroEmprestimo { get; set; }
+    public DateTime DataEmprestimo { get; set; }
+    public int QuantidadeEmprestimo { get; set; }
 }

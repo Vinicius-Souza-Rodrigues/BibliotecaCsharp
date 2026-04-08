@@ -1,1 +1,0 @@
-namespace SistemaDeBiblioteca_Enums;
