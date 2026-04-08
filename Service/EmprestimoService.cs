@@ -7,26 +7,24 @@ namespace SistemaDeBiblioteca_Service;
 
 public class EmprestimoService
 {
-    public EmprestimoService(Database database)
+    public EmprestimoService(EmprestimoRepository emprestimo, UsuarioRepository usuario, LivroRepository livro)
     {
-        SimulacaoDatabase = database;
+        EmprestimoNoRepository = emprestimo;
+        UsuarioNoRepository = usuario;
+        LivroNoRepository = livro;
     }
 
-    private Database SimulacaoDatabase { get; set; }
+    private EmprestimoRepository EmprestimoNoRepository { get; set; }
+    private UsuarioRepository UsuarioNoRepository { get; set; }
+    private LivroRepository LivroNoRepository { get; set; }
     public void RealizarEmprestimo(EmprestimoCorpoDTO emprestimoDTO)
     {
-        Usuario usuario = SimulacaoDatabase.ListarUsuariosPorNome(emprestimoDTO.usuarioNome);
-        Livro livro = SimulacaoDatabase.ListarLivrosPorNome(emprestimoDTO.livroNome);
+        Usuario usuario = UsuarioNoRepository.ListarUsuariosPorNome(emprestimoDTO.usuarioNome);
+        Livro livro = LivroNoRepository.ListarLivrosPorNome(emprestimoDTO.livroNome);
 
-        if (usuario == null)
+         if (usuario == null || livro == null)
         {
-            Console.WriteLine("o usuario está nulo");
-            return;
-        }
-
-        if (livro == null)
-        {
-            Console.WriteLine("o livro está nulo");
+            Console.WriteLine("o usuario ou livro está nulo");
             return;
         }
 
@@ -36,15 +34,24 @@ public class EmprestimoService
             return;
         }
 
+        if ()
+
         Emprestimo emprestimo = new Emprestimo(usuario, livro);
 
-        livro.StatusDoLivro = StatusLivroEnum.Emprestado;
+        livro.AlterarStatusLivro();
 
-        SimulacaoDatabase.AdicionarEmprestimo(emprestimo);
+        EmprestimoNoRepository.AdicionarEmprestimo(emprestimo);
     }
 
-    public void RealizarDevolucao(Usuario usuario, Livro livro)
+    public void RealizarDevolucao(EmprestimoCorpoDTO emprestimoDTO)
     {
-        
+        Usuario usuario = UsuarioNoRepository.ListarUsuariosPorNome(emprestimoDTO.usuarioNome);
+        Livro livro = LivroNoRepository.ListarLivrosPorNome(emprestimoDTO.livroNome);
+
+        if (usuario == null || livro == null)
+        {
+            Console.WriteLine("o usuario ou livro está nulo");
+            return;
+        }
     }
 }

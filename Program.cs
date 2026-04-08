@@ -5,17 +5,17 @@ using SistemaDeBiblioteca_Repository;
 using SistemaDeBiblioteca_DTO;
 
 int opcaoEscolha;
+LivroRepository livroRepository = new LivroRepository();
+EmprestimoRepository emprestimoRepository = new EmprestimoRepository();
+UsuarioRepository usuarioRepository = new UsuarioRepository();
+LivroService livroService = new LivroService(livroRepository);
+EmprestimoService emprestimoService = new EmprestimoService(emprestimoRepository, usuarioRepository, livroRepository);
 
-Database database = new Database();
-LivroService livroService = new LivroService(database);
-EmprestimoService emprestimoService = new EmprestimoService(database);
-
-database.AdicionarUsuario(new Usuario("pedro", "pedro@gmail.com", "123"));
+usuarioRepository.AdicionarUsuario(new Usuario("pedro", "pedro@gmail.com", "123"));
 
 while(true)
 {
     opcaoEscolha = Menu.MostrarMenu();
-
 
     switch(opcaoEscolha)
     {

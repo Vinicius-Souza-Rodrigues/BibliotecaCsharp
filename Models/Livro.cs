@@ -16,4 +16,15 @@ public class Livro
     public string Autor { get; set; }
     public int AnoPublicacao { get; set; }
     public StatusLivroEnum StatusDoLivro { get; set; }
+
+    public void AlterarStatusLivro()
+    {
+        if (StatusDoLivro == StatusLivroEnum.Emprestado )
+        {
+            StatusDoLivro = StatusLivroEnum.Disponivel;
+            return;
+        }
+
+        StatusDoLivro = StatusLivroEnum.Emprestado;
+    }
 }

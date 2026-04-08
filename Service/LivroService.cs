@@ -5,15 +5,15 @@ namespace SistemaDeBiblioteca_Service;
 
 public class LivroService
 {
-    public LivroService(Database database)
+    public LivroService(LivroRepository livroRepository)
     {
-        SimulacaoDatabase = database;
+        LivroNoRepository = livroRepository;
     }
 
-    private Database SimulacaoDatabase { get; set; }
+    private LivroRepository LivroNoRepository { get; set; }
     public void CadastrarLivro(CadastroLivroDTO cadastrolivroDTO)
     {
-        foreach (Livro livroBanco in SimulacaoDatabase.ListarLivros())
+        foreach (Livro livroBanco in LivroNoRepository.ListarLivros())
         {
             if (livroBanco.Nome == cadastrolivroDTO.NomeLivro)
             {
@@ -24,11 +24,11 @@ public class LivroService
 
         Livro livro = new Livro(cadastrolivroDTO.NomeLivro, cadastrolivroDTO.NomeAutor, cadastrolivroDTO.DataPublicacao);
 
-        SimulacaoDatabase.AdicionarLivro(livro);
+        LivroNoRepository.AdicionarLivro(livro);
     }
 
     public List<Livro> ListarLivros()
     {
-        return SimulacaoDatabase.ListarLivros();
+        return LivroNoRepository.ListarLivros();
     }
 }
