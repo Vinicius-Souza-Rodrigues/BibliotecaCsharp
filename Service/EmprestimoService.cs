@@ -1,3 +1,5 @@
+
+
 using SistemaDeBiblioteca_Models;
 using SistemaDeBiblioteca_Enums;
 using SistemaDeBiblioteca_Repository;
@@ -17,7 +19,7 @@ public class EmprestimoService
     private EmprestimoRepository EmprestimoNoRepository { get; set; }
     private UsuarioRepository UsuarioNoRepository { get; set; }
     private LivroRepository LivroNoRepository { get; set; }
-    public void RealizarEmprestimo(EmprestimoCorpoDTO emprestimoDTO)
+    public void RealizarEmprestimo(EmprestimoDTO emprestimoDTO)
     {
         Usuario usuario = UsuarioNoRepository.ListarUsuariosPorNome(emprestimoDTO.usuarioNome);
         Livro livro = LivroNoRepository.ListarLivrosPorNome(emprestimoDTO.livroNome);
@@ -47,12 +49,10 @@ public class EmprestimoService
         EmprestimoNoRepository.AdicionarEmprestimo(emprestimo);
     }
 
-    public void RealizarDevolucao(EmprestimoCorpoDTO emprestimoDTO)
+    public void RealizarDevolucao(EmprestimoDTO emprestimoDTO)
     {
         Usuario usuario = UsuarioNoRepository.ListarUsuariosPorNome(emprestimoDTO.usuarioNome);
         Livro livro = LivroNoRepository.ListarLivrosPorNome(emprestimoDTO.livroNome);
-        Emprestimo emprestimo = EmprestimoNoRepository.ExisteEmprestimoPorNome(emprestimoDTO.usuarioNome);
-        //arrumar importacao e criar o repo certo para devolver o valor correto
 
         if (usuario == null || livro == null)
         {
@@ -60,16 +60,23 @@ public class EmprestimoService
             return;
         }
 
-        //alterar para empresti criado la em cima
-        if (!EmprestimoNoRepository.ListaEmprestimos().Any(x => x.UsuarioEmprestimo.Nome == usuario.Nome && x.LivroEmprestimo.Nome == livro.Nome))
+        Emprestimo emprestimo = EmprestimoNoRepository.ListaEmprestimos().FirstOrDefault(x => x.UsuarioEmprestimo.Nome == usuario.Nome && x.LivroEmprestimo.Nome == livro.Nome);
+
+        if (emprestimo == null)
         {
             Console.WriteLine("o usuario não possui um emprestimo cadastrado");
             return;
         }
 
-        livro.DevolverLivro();
+        emprestimo.AlterarDataDevolucao(DateTime.Now);
 
-        //ideia de atualizar o model q vai vim da lista
-        EmprestimoNoRepository.AtualizarEmprestimo();
+        if (emprestimo.DataDevolucao > emprestimo.DataEstimadaDevolucao)
+        {
+           TimeSpan diferencaDias = emprestimo.DataDevolucao - emprestimo.DataEstimadaDevolucao;
+           emprestimo.DefinirMulta(2 * diferencaDias.Days);
+        }   
+        
+        livro.DevolverLivro();
     }
 }
+

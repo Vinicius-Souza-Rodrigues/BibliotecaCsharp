@@ -1,3 +1,3 @@
 namespace SistemaDeBiblioteca_DTO;
 
-public record EmprestimoCorpoDTO(string usuarioNome, string livroNome);
+public record EmprestimoDTO(string usuarioNome, string livroNome);

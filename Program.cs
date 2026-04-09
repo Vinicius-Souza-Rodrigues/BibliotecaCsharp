@@ -11,7 +11,7 @@ UsuarioRepository usuarioRepository = new UsuarioRepository();
 LivroService livroService = new LivroService(livroRepository);
 EmprestimoService emprestimoService = new EmprestimoService(emprestimoRepository, usuarioRepository, livroRepository);
 
-usuarioRepository.AdicionarUsuario(new Usuario("pedro", "pedro@gmail.com", "123"));
+// usuarioRepository.AdicionarUsuario(new Usuario("pedro", "pedro@gmail.com", "123"));
 
 while(true)
 {
@@ -22,6 +22,7 @@ while(true)
         case 1:
             CadastroLivroDTO livro = Menu.CadastrarLivro();
             livroService.CadastrarLivro(livro);
+            
         break;
 
         case 2:
@@ -35,11 +36,16 @@ while(true)
         break;
 
         case 5:
-            var emprestimoCorpo = Menu.EmprestarLivro();
-            emprestimoService.RealizarEmprestimo(emprestimoCorpo);
+            EmprestimoDTO emprestimo = Menu.EmprestarLivro();
+            emprestimoService.RealizarEmprestimo(emprestimo);
         break;
 
         case 6:
+            EmprestimoDTO devolucao = Menu.DevolverLivro();
+            emprestimoService.RealizarDevolucao(devolucao);
+        break;
+
+        case 7:
         break;
 
     }

@@ -13,11 +13,8 @@ public class UsuarioRepository
 
     public Usuario ListarUsuariosPorNome(string nomeUsuario)
     {
-        foreach(Usuario usuario in _usuarioRepository)
-        {
-            if (usuario.Nome == nomeUsuario)
-                return usuario;
-        }
+
+
 
         return null;
     }

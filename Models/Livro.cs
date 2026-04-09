@@ -19,7 +19,7 @@ public class Livro
 
     public void EmprestarLivro()
     {
-        if (StatusDoLivro == StatusLivroEnum.Disponivel)
+        if (StatusDoLivro == StatusLivroEnum.Emprestado)
         {
             Console.WriteLine("o livro já esta emprestado");
             return;
@@ -30,7 +30,7 @@ public class Livro
 
     public void DevolverLivro()
     {
-        if (StatusDoLivro == StatusLivroEnum.Emprestado)
+        if (StatusDoLivro == StatusLivroEnum.Disponivel)
         {
             Console.WriteLine("o livro já esta disponivel");
             return;

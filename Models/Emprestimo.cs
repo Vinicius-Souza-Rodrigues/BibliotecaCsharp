@@ -17,5 +17,13 @@ public class Emprestimo
     public DateTime DataEstimadaDevolucao { get; private set; }
     public decimal ValorMulta { get; private set; }
 
-    public void 
+    public void AlterarDataDevolucao(DateTime dateTime)
+    {
+        DataDevolucao = dateTime;
+    }
+
+    public void DefinirMulta(decimal valorDaMulta)
+    {
+        ValorMulta = valorDaMulta;
+    }
 }

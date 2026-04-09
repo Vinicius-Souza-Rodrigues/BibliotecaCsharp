@@ -16,9 +16,10 @@ public static class Menu
         Console.WriteLine("3 - Deletar Livro");
         Console.WriteLine("4 - Atualizar Livro ");
         Console.WriteLine("5 - Realizar Emprestimo");
-        Console.WriteLine("6 - Sair");
+        Console.WriteLine("6 - Devolver Livro");
+        Console.WriteLine("7 - Sair");
 
-        while(!int.TryParse(Console.ReadLine(), out opcaoEscolha) || opcaoEscolha < 1 || opcaoEscolha > 6)
+        while(!int.TryParse(Console.ReadLine(), out opcaoEscolha) || opcaoEscolha < 1 || opcaoEscolha > 7)
         Console.WriteLine("A escolha é invalida, tente novamente");
 
         return opcaoEscolha;
@@ -57,10 +58,10 @@ public static class Menu
     {
         Console.WriteLine("==================================== Lista de Livros ==================================");
         foreach(Livro livro in listaLivros)
-            Console.WriteLine($"- Nome: {livro.Nome}, Livro: {livro.Autor}, Ano de Publicação: {livro.AnoPublicacao}, Status do livro: {livro.StatusDoLivro} -\n");
+            Console.WriteLine($"-| Nome: {livro.Nome}, Livro: {livro.Autor}, Ano de Publicação: {livro.AnoPublicacao}, Status do livro: {livro.StatusDoLivro} |-\n");
     }
 
-    public static EmprestimoCorpoDTO EmprestarLivro()
+    public static EmprestimoDTO EmprestarLivro()
     {
         string livroNome;
         string usuarioNome;
@@ -81,7 +82,31 @@ public static class Menu
             usuarioNome = Console.ReadLine();
         }
         
-        return new EmprestimoCorpoDTO(usuarioNome, livroNome);
+        return new EmprestimoDTO(usuarioNome, livroNome);
+    }
+
+    public static EmprestimoDTO DevolverLivro()
+    {
+        string nomeLivro;
+        string nomeUsuario;
+
+        Console.WriteLine("Digite o nome do livro que vai ser devolvido: ");
+        nomeLivro = Console.ReadLine();
+        while (string.IsNullOrWhiteSpace(nomeLivro))
+        {
+            Console.WriteLine("O valor inserido é invalido, tente novamente!: ");
+            nomeLivro = Console.ReadLine();
+        }
+
+        Console.WriteLine("Digite o nome do usuario que vai devolver o livro: ");
+        nomeUsuario = Console.ReadLine();
+        while (string.IsNullOrWhiteSpace(nomeUsuario))
+        {
+            Console.WriteLine("O nome inserido do usuario é invalido, tente novamente: ");
+            nomeUsuario = Console.ReadLine();
+        }
+
+        return new EmprestimoDTO(nomeUsuario, nomeLivro);
     }
 
 }
