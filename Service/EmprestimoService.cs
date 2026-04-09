@@ -34,11 +34,15 @@ public class EmprestimoService
             return;
         }
 
-        if ()
+        if (EmprestimoNoRepository.ListaEmprestimos().Count(x => x.UsuarioEmprestimo.Nome == usuario.Nome) >= 3)
+        {
+            Console.WriteLine("O usuario ja tem mais de 3 emprestimos");
+            return;
+        }
 
         Emprestimo emprestimo = new Emprestimo(usuario, livro);
 
-        livro.AlterarStatusLivro();
+        livro.EmprestarLivro();
 
         EmprestimoNoRepository.AdicionarEmprestimo(emprestimo);
     }
@@ -47,11 +51,25 @@ public class EmprestimoService
     {
         Usuario usuario = UsuarioNoRepository.ListarUsuariosPorNome(emprestimoDTO.usuarioNome);
         Livro livro = LivroNoRepository.ListarLivrosPorNome(emprestimoDTO.livroNome);
+        Emprestimo emprestimo = EmprestimoNoRepository.ExisteEmprestimoPorNome(emprestimoDTO.usuarioNome);
+        //arrumar importacao e criar o repo certo para devolver o valor correto
 
         if (usuario == null || livro == null)
         {
             Console.WriteLine("o usuario ou livro está nulo");
             return;
         }
+
+        //alterar para empresti criado la em cima
+        if (!EmprestimoNoRepository.ListaEmprestimos().Any(x => x.UsuarioEmprestimo.Nome == usuario.Nome && x.LivroEmprestimo.Nome == livro.Nome))
+        {
+            Console.WriteLine("o usuario não possui um emprestimo cadastrado");
+            return;
+        }
+
+        livro.DevolverLivro();
+
+        //ideia de atualizar o model q vai vim da lista
+        EmprestimoNoRepository.AtualizarEmprestimo();
     }
 }

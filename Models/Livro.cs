@@ -17,14 +17,25 @@ public class Livro
     public int AnoPublicacao { get; set; }
     public StatusLivroEnum StatusDoLivro { get; set; }
 
-    public void AlterarStatusLivro()
+    public void EmprestarLivro()
     {
-        if (StatusDoLivro == StatusLivroEnum.Emprestado )
+        if (StatusDoLivro == StatusLivroEnum.Disponivel)
         {
-            StatusDoLivro = StatusLivroEnum.Disponivel;
+            Console.WriteLine("o livro já esta emprestado");
             return;
         }
 
         StatusDoLivro = StatusLivroEnum.Emprestado;
+    }
+
+    public void DevolverLivro()
+    {
+        if (StatusDoLivro == StatusLivroEnum.Emprestado)
+        {
+            Console.WriteLine("o livro já esta disponivel");
+            return;
+        }
+
+        StatusDoLivro = StatusLivroEnum.Disponivel;
     }
 }

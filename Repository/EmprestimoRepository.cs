@@ -10,4 +10,9 @@ public class EmprestimoRepository
     {
         _emprestimoRepository.Add(emprestimo);
     }
+
+    public List<Emprestimo> ListaEmprestimos()
+    {
+        return _emprestimoRepository;
+    }
 }
